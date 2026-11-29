@@ -1,0 +1,4 @@
+model,label,interior_offroad_iou,boundary_offroad_iou,missed_offroad_sources,offroad_positive_sources,night_sources,night_tiles,night_mIoU,night_offroad_pixels,night_offroad_iou,night_offroad_recall
+mask2former_swin_b_native_loss,Mask2Former,46.761184111774256,22.842263112162783,38,134,20,240,38.520606297417785,85820,0.0,0.0
+lapdino_l16_no_adapter_ce_dice,LapDINO,47.93504006515361,21.645202449690775,47,134,20,240,39.78849782330949,85820,0.0,0.0
+dino_guided_adapter_a_all_dual_r32,Ours,51.72904165520828,27.00808443831533,41,134,20,240,42.624141605334046,85820,0.0,0.0

@@ -1,0 +1,186 @@
+{
+  "train": [
+    {
+      "class_id": 0,
+      "class_name": "background",
+      "requested": 2000,
+      "sampled": 2000,
+      "eligible_sources": 742,
+      "sampled_sources": 742,
+      "full_split_pixels": 210765498
+    },
+    {
+      "class_id": 1,
+      "class_name": "forest",
+      "requested": 2000,
+      "sampled": 2000,
+      "eligible_sources": 1281,
+      "sampled_sources": 1281,
+      "full_split_pixels": 1325410572
+    },
+    {
+      "class_id": 2,
+      "class_name": "grassland",
+      "requested": 2000,
+      "sampled": 2000,
+      "eligible_sources": 1063,
+      "sampled_sources": 1063,
+      "full_split_pixels": 526102649
+    },
+    {
+      "class_id": 3,
+      "class_name": "asphalt_road",
+      "requested": 2000,
+      "sampled": 2000,
+      "eligible_sources": 637,
+      "sampled_sources": 637,
+      "full_split_pixels": 234101344
+    },
+    {
+      "class_id": 4,
+      "class_name": "concrete_road",
+      "requested": 2000,
+      "sampled": 2000,
+      "eligible_sources": 1085,
+      "sampled_sources": 1085,
+      "full_split_pixels": 225717888
+    },
+    {
+      "class_id": 5,
+      "class_name": "building",
+      "requested": 2000,
+      "sampled": 2000,
+      "eligible_sources": 570,
+      "sampled_sources": 570,
+      "full_split_pixels": 103080308
+    },
+    {
+      "class_id": 6,
+      "class_name": "offroad_road",
+      "requested": 2000,
+      "sampled": 2000,
+      "eligible_sources": 332,
+      "sampled_sources": 332,
+      "full_split_pixels": 101460809
+    },
+    {
+      "class_id": 7,
+      "class_name": "water",
+      "requested": 2000,
+      "sampled": 2000,
+      "eligible_sources": 561,
+      "sampled_sources": 561,
+      "full_split_pixels": 402770766
+    },
+    {
+      "class_id": 8,
+      "class_name": "sand",
+      "requested": 2000,
+      "sampled": 2000,
+      "eligible_sources": 163,
+      "sampled_sources": 163,
+      "full_split_pixels": 76154254
+    },
+    {
+      "class_id": 9,
+      "class_name": "ice_snow",
+      "requested": 2000,
+      "sampled": 2000,
+      "eligible_sources": 147,
+      "sampled_sources": 147,
+      "full_split_pixels": 102693192
+    }
+  ],
+  "val": [
+    {
+      "class_id": 0,
+      "class_name": "background",
+      "requested": 400,
+      "sampled": 400,
+      "eligible_sources": 157,
+      "sampled_sources": 157,
+      "full_split_pixels": 51399498
+    },
+    {
+      "class_id": 1,
+      "class_name": "forest",
+      "requested": 400,
+      "sampled": 400,
+      "eligible_sources": 275,
+      "sampled_sources": 275,
+      "full_split_pixels": 296483795
+    },
+    {
+      "class_id": 2,
+      "class_name": "grassland",
+      "requested": 400,
+      "sampled": 400,
+      "eligible_sources": 243,
+      "sampled_sources": 243,
+      "full_split_pixels": 104712594
+    },
+    {
+      "class_id": 3,
+      "class_name": "asphalt_road",
+      "requested": 400,
+      "sampled": 400,
+      "eligible_sources": 167,
+      "sampled_sources": 167,
+      "full_split_pixels": 57149450
+    },
+    {
+      "class_id": 4,
+      "class_name": "concrete_road",
+      "requested": 400,
+      "sampled": 400,
+      "eligible_sources": 244,
+      "sampled_sources": 244,
+      "full_split_pixels": 58905533
+    },
+    {
+      "class_id": 5,
+      "class_name": "building",
+      "requested": 400,
+      "sampled": 400,
+      "eligible_sources": 162,
+      "sampled_sources": 162,
+      "full_split_pixels": 23135353
+    },
+    {
+      "class_id": 6,
+      "class_name": "offroad_road",
+      "requested": 400,
+      "sampled": 400,
+      "eligible_sources": 110,
+      "sampled_sources": 110,
+      "full_split_pixels": 24111481
+    },
+    {
+      "class_id": 7,
+      "class_name": "water",
+      "requested": 400,
+      "sampled": 400,
+      "eligible_sources": 132,
+      "sampled_sources": 132,
+      "full_split_pixels": 103134450
+    },
+    {
+      "class_id": 8,
+      "class_name": "sand",
+      "requested": 400,
+      "sampled": 400,
+      "eligible_sources": 43,
+      "sampled_sources": 43,
+      "full_split_pixels": 27272976
+    },
+    {
+      "class_id": 9,
+      "class_name": "ice_snow",
+      "requested": 400,
+      "sampled": 400,
+      "eligible_sources": 40,
+      "sampled_sources": 40,
+      "full_split_pixels": 28592534
+    }
+  ]
+}

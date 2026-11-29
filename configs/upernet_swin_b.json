@@ -1,0 +1,155 @@
+{
+  "model": "upernet_swin_b",
+  "data_root": "data",
+  "output_root": "runs",
+  "num_classes": 10,
+  "mask_folder": "mask10",
+  "class_schema": "terrain_10class_offroad_v1",
+  "class_names": [
+    "background",
+    "forest",
+    "grassland",
+    "asphalt_road",
+    "concrete_road",
+    "building",
+    "offroad_road",
+    "water",
+    "sand",
+    "ice_snow"
+  ],
+  "palette": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      100,
+      0
+    ],
+    [
+      124,
+      252,
+      0
+    ],
+    [
+      70,
+      70,
+      70
+    ],
+    [
+      190,
+      190,
+      190
+    ],
+    [
+      220,
+      20,
+      60
+    ],
+    [
+      139,
+      69,
+      19
+    ],
+    [
+      0,
+      120,
+      255
+    ],
+    [
+      255,
+      215,
+      0
+    ],
+    [
+      230,
+      250,
+      255
+    ]
+  ],
+  "ignore_index": 255,
+  "verify_source_disjoint": true,
+  "crop_size": 512,
+  "scale_range": [
+    0.75,
+    1.5
+  ],
+  "horizontal_flip_probability": 0.5,
+  "vertical_flip_probability": 0.5,
+  "rotate90": true,
+  "rotate90_probability": 0.5,
+  "color_jitter": [
+    0.2,
+    0.2,
+    0.2,
+    0.05
+  ],
+  "color_jitter_probability": 0.5,
+  "epochs": 100,
+  "seed": 1024,
+  "global_batch_size": 96,
+  "batch_size_per_device": {
+    "deeplabv3plus_r50": 12,
+    "segformer_mit_b2": 12,
+    "upernet_swin_b": 12,
+    "unetformer_r18": 12,
+    "sam2msnet": 12,
+    "sffnet": 12
+  },
+  "evaluation_batch_size_per_device": 1,
+  "learning_rate": {
+    "deeplabv3plus_r50": 0.0001,
+    "segformer_mit_b2": 6e-05,
+    "upernet_swin_b": 6e-05,
+    "unetformer_r18": 0.0001,
+    "sam2msnet": 0.0001,
+    "sffnet": 6e-05
+  },
+  "adamw_betas": [
+    0.9,
+    0.999
+  ],
+  "weight_decay": 0.01,
+  "warmup_updates": 1500,
+  "warmup_start_lr": 1e-06,
+  "minimum_lr": 1e-06,
+  "ce_weight": 1.0,
+  "dice_weight": 1.0,
+  "gradient_clip_norm": 1.0,
+  "auto_multi_gpu": false,
+  "maximum_gpus": 1,
+  "sync_batchnorm": true,
+  "amp": true,
+  "allow_tf32": true,
+  "deterministic": false,
+  "num_workers": 4,
+  "pin_memory": true,
+  "persistent_workers": true,
+  "strict_global_batch": true,
+  "pretrained": true,
+  "sam2_checkpoint": "Pweight/sam2_hiera_large.pt",
+  "segformer_checkpoint": null,
+  "resume": "auto",
+  "allow_existing_run_without_resume": false,
+  "validate_every_epochs": 1,
+  "test_after_training": false,
+  "compute_boundary_f1": true,
+  "boundary_tolerance": 3,
+  "error_examples": 20,
+  "summary_seeds": [
+    42
+  ],
+  "profile_efficiency": true,
+  "profile_warmup": 50,
+  "profile_runs": 300,
+  "inference_input": null,
+  "inference_output": null,
+  "inference_tile_size": 512,
+  "inference_stride": 384,
+  "inference_batch_size": 1,
+  "inference_overlay_alpha": 0.5,
+  "inference_save_mask": false,
+  "inference_binary_masks": false
+}

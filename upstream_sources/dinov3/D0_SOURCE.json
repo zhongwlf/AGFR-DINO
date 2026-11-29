@@ -1,0 +1,13 @@
+{
+  "repository": "https://github.com/facebookresearch/dinov3",
+  "revision": "6876159a11b4df116f30f667f8c9888617df0751",
+  "source_url": "https://codeload.github.com/facebookresearch/dinov3/zip/6876159a11b4df116f30f667f8c9888617df0751",
+  "local_patches": [
+    {
+      "file": "dinov3/layers/block.py",
+      "before_sha256": "809a3615ec93019042ab440f31c21d5242186d9e503c67ac0f42a324ceae1950",
+      "after_sha256": "b69e868b99370d7453dec09b88a2500d0ed854adbbc8157a80fbede5a3621c55",
+      "reason": "Guard optional Dynamo accumulated_cache_size_limit for torch 2.1; no change to eager forward math"
+    }
+  ]
+}

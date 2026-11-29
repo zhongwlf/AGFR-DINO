@@ -1,0 +1,153 @@
+{
+  "date": "2026-11-29",
+  "python": "3.11",
+  "torch": "2.1.1+cu121",
+  "inference_case": "1704__r02_c03_y00568_x01408",
+  "inference": [
+    {
+      "model": "agfr_dino",
+      "checkpoint_strict_load": true,
+      "shape": [
+        512,
+        512
+      ],
+      "agreement_with_saved_prediction": 1.0,
+      "seconds": 5.28
+    },
+    {
+      "model": "deeplabv3plus",
+      "checkpoint_strict_load": true,
+      "shape": [
+        512,
+        512
+      ],
+      "agreement_with_saved_prediction": 1.0,
+      "seconds": 2.13
+    },
+    {
+      "model": "lapdino",
+      "checkpoint_strict_load": true,
+      "shape": [
+        512,
+        512
+      ],
+      "agreement_with_saved_prediction": 1.0,
+      "seconds": 4.36
+    },
+    {
+      "model": "mask2former",
+      "checkpoint_strict_load": true,
+      "shape": [
+        512,
+        512
+      ],
+      "agreement_with_saved_prediction": 1.0,
+      "seconds": 7.19
+    },
+    {
+      "model": "sam2msnet",
+      "checkpoint_strict_load": true,
+      "shape": [
+        512,
+        512
+      ],
+      "agreement_with_saved_prediction": 1.0,
+      "seconds": 3.6
+    },
+    {
+      "model": "segformer",
+      "checkpoint_strict_load": true,
+      "shape": [
+        512,
+        512
+      ],
+      "agreement_with_saved_prediction": 1.0,
+      "seconds": 2.04
+    },
+    {
+      "model": "sffnet",
+      "checkpoint_strict_load": true,
+      "shape": [
+        512,
+        512
+      ],
+      "agreement_with_saved_prediction": 1.0,
+      "seconds": 2.94
+    },
+    {
+      "model": "unetformer",
+      "checkpoint_strict_load": true,
+      "shape": [
+        512,
+        512
+      ],
+      "agreement_with_saved_prediction": 1.0,
+      "seconds": 1.87
+    },
+    {
+      "model": "upernet",
+      "checkpoint_strict_load": true,
+      "shape": [
+        512,
+        512
+      ],
+      "agreement_with_saved_prediction": 1.0,
+      "seconds": 3.49
+    }
+  ],
+  "training_resource_preflight": [
+    {
+      "model": "deeplabv3plus",
+      "preflight_passed": true
+    },
+    {
+      "model": "segformer",
+      "preflight_passed": true
+    },
+    {
+      "model": "upernet",
+      "preflight_passed": true
+    },
+    {
+      "model": "unetformer",
+      "preflight_passed": true
+    },
+    {
+      "model": "sam2msnet",
+      "preflight_passed": true
+    },
+    {
+      "model": "sffnet",
+      "preflight_passed": true
+    },
+    {
+      "model": "mask2former",
+      "preflight_passed": true
+    },
+    {
+      "model": "lapdino",
+      "preflight_passed": true
+    },
+    {
+      "model": "agfr_dino",
+      "preflight_passed": true
+    }
+  ],
+  "native_mask2former_single_gpu_preflight": {
+    "micro_batch": 2,
+    "global_batch": 2,
+    "accumulation": 1
+  },
+  "source_fingerprint_checks": [
+    "dino_adapter_layouts",
+    "dino_adapter_controls",
+    "mask2former_native"
+  ],
+  "unit_tests": "4 passed: batch planning, native loss accumulation rejection, merged Road and background confusion",
+  "limitations": [
+    "No full retraining or full-test rerun during packaging.",
+    "No multi-GPU execution in this local validation.",
+    "Mask2Former validation used the pinned Transformers 4.44.2 runtime.",
+    "One test tile per model establishes checkpoint and inference compatibility, not a full benchmark rerun."
+  ]
+}

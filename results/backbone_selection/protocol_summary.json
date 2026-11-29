@@ -1,0 +1,36 @@
+{
+  "settings": {
+    "version": "d0b_10class_prototype_v1",
+    "seed": 1024,
+    "support_mode": "all",
+    "support_per_class": 2000,
+    "query_per_class": 400,
+    "grid_stride": 4,
+    "per_tile_class": 8,
+    "max_points_per_source_class": 32,
+    "boundary_radius": 3,
+    "boundary_tolerance": 3,
+    "boundary_f1": true,
+    "class_names": [
+      "background",
+      "forest",
+      "grassland",
+      "asphalt_road",
+      "concrete_road",
+      "building",
+      "offroad_road",
+      "water",
+      "sand",
+      "ice_snow"
+    ],
+    "ignore_index": 255,
+    "features": "last official-normalized spatial layer; bilinear sampling relative to padded input; exclude special tokens",
+    "prototype": "L2 pixel vectors; mean within source/class, then mean across sources, then L2",
+    "preprocessing": "bottom/right replicate RGB padding before official per-weight normalization; no resizing or TTA",
+    "evaluation": "full val pixels; target-row prediction-column confusion; region masks common to all target classes",
+    "query_scope": "fixed class/source-balanced val points; sample metrics are NOT full-val metrics"
+  },
+  "support_points_sha256": "a15fa350e5257a2c32b700a96a419daaa44d01c4d4e9da21de2fb0de91ce3239",
+  "query_points_sha256": "bae35170bad1963abe52cc3425df41515f775f3d92aea74c80f911fa4b548268",
+  "note": "Only aggregate results; input inventory and feature caches are not distributed."
+}
