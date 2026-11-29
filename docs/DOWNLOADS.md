@@ -27,3 +27,9 @@ DINOv3 requires Meta-native .pth, not renamed Transformers safetensors.
 DINOv3 source revision6876159a11b4df116f30f667f8c9888617df0751;
 DINOv2 revision7764ea0f912e53c92e82eb78a2a1631e92725fc8.
 Original D0_SOURCE.json records revisions and compatibility patch.
+
+## Availability check / 可用性核查
+
+Official links were checked on 2026-11-29. The five direct checkpoint links returned HTTP 200 to header requests; the SAM2, DINOv3 and timm model pages were reachable. Weight files were not downloaded during this check. Use the DINOv3 official page to complete any required access request and license steps; authenticated or signed download URLs are not included here.
+
+官方预训练链接已核查可访问；DINOv3通过官方页面申请或获取原生权重。数据集与训练后权重尚未发布，downloads.json中的null是明确的待发布占位，不是失效下载链接。

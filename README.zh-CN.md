@@ -24,7 +24,7 @@ AGFR-DINO全称为**Adaptive Guided Feature Reconstruction with DINO**。
 聚合零基4、11、17、23层，通过RGB–小波引导重建恢复空间细节。
 架构图、发布代码和配置均使用**r=32**。
 
-表Ⅱ使用2,782张测试裁块和seed1024，指标单位%。mIoU/mF1/mAcc为九类前景宏平均，
+表Ⅱ使用2,782张测试裁块和seed 1024，指标单位%。mIoU/mF1/mAcc为九类前景宏平均，
 OA包含背景；背景混淆仍计入前景误差。
 
 | Model | mIoU | mF1 | OA | mAcc | Off-road IoU |
@@ -41,7 +41,7 @@ OA包含背景；背景混淆仍计入前景误差。
 
 
 [逐类CSV](results/benchmark_expanded.csv)；[Adapter消融表](results/peft_rows.tex)。
-结果来自单次训练、按验证集选择的checkpoint，不是多seed均值；各模型实际配置见[复现说明](docs/REPRODUCIBILITY.md)。
+结果来自单次训练、按验证集选择的checkpoint，不是多seed均值；所有模型全局batch均为80；学习率、损失和精度设置见[复现说明](docs/REPRODUCIBILITY.md)。
 
 ![预测对比](assets/qualitative_comparison.png)
 
@@ -69,10 +69,12 @@ OA包含背景；背景混淆仍计入前景误差。
 
 ## 安装
 
-建议Python3.10/3.11与NVIDIA CUDA GPU；多卡NCCL在Linux运行。
-训练记录：PyTorch2.7.0/CUDA11.8、8×RTX4090；本地验证：PyTorch2.1.1/CUDA12.1。
+建议Python 3.10/3.11与NVIDIA CUDA GPU；多卡NCCL在Linux运行。
+训练记录：PyTorch 2.7.0/CUDA 11.8、8×RTX4090；本地验证：PyTorch 2.1.1/CUDA 12.1。
 
 ```bash
+git clone https://github.com/zhongwlf/AGFR-DINO.git
+cd AGFR-DINO
 python -m venv .venv
 source .venv/bin/activate
 # Install a CUDA-matched torch/torchvision pair first.
@@ -108,18 +110,18 @@ checkpoints/       # future trained checkpoints
 
 | CLI ID | Table-II model | Internal checkpoint ID | Global batch | 8-GPU micro batch |
 |---|---|---|---:|---:|
-| `deeplabv3plus` | DeepLabv3+ | `deeplabv3plus_r50` | 96 | 12 |
-| `segformer` | SegFormer | `segformer_mit_b2` | 96 | 12 |
-| `upernet` | UPerNet | `upernet_swin_b` | 96 | 12 |
-| `unetformer` | UNetFormer | `unetformer_r18` | 96 | 12 |
-| `sam2msnet` | SAM2MSNet | `sam2msnet` | 96 | 12 |
-| `sffnet` | SFFNet | `sffnet` | 96 | 12 |
+| `deeplabv3plus` | DeepLabv3+ | `deeplabv3plus_r50` | 80 | 10 |
+| `segformer` | SegFormer | `segformer_mit_b2` | 80 | 10 |
+| `upernet` | UPerNet | `upernet_swin_b` | 80 | 10 |
+| `unetformer` | UNetFormer | `unetformer_r18` | 80 | 10 |
+| `sam2msnet` | SAM2MSNet | `sam2msnet` | 80 | 10 |
+| `sffnet` | SFFNet | `sffnet` | 80 | 10 |
 | `mask2former` | Mask2Former, native set loss | `mask2former_swin_b_native_loss` | 80 | 10 |
 | `lapdino` | LapDINO, no adapters | `lapdino_l16_no_adapter_ce_dice` | 80 | 10 |
 | `agfr_dino` | AGFR-DINO (Ours), dual r32 | `dino_guided_adapter_a_all_dual_r32` | 80 | 10 |
 
 
-九个模型共用入口，只需替换`--model`；CE+Dice模型自动选用原全局batch并计算梯度累积，原生Mask2Former要求accumulation=1，见下方单卡示例。
+九个模型均采用全局 batch **80**，共用入口，只需替换`--model`。CE+Dice模型按需使用梯度累积；原生Mask2Former要求accumulation=1，见下方单卡示例。
 
 ```bash
 python train.py --model agfr_dino --gpus 1 --micro-batch 2 --dry-run
@@ -132,9 +134,9 @@ python train.py --model agfr_dino --gpus 1 --micro-batch 2 --output-root runs
 python train.py --model agfr_dino --gpus 8 --micro-batch 10 --output-root runs
 torchrun --standalone --nnodes=1 --nproc_per_node=8 train.py --model agfr_dino --micro-batch 10 --output-root runs
 
-# Conventional baselines: global96
+# Conventional baselines: global80
 python train.py --model segformer --gpus 1 --micro-batch 2
-torchrun --standalone --nnodes=1 --nproc_per_node=8 train.py --model segformer --micro-batch 12
+torchrun --standalone --nnodes=1 --nproc_per_node=8 train.py --model segformer --micro-batch 10
 
 # Native Mask2Former loss / LapDINO without adapters
 python train.py --model mask2former --gpus 8 --micro-batch 10
@@ -144,17 +146,19 @@ python train.py --model lapdino --gpus 8 --micro-batch 10
 
 `--dry-run`仅打印配置、不访问数据或GPU；`--check-only`要求准备好训练数据与预训练权重。
 使用`CUDA_VISIBLE_DEVICES`选择显卡；PowerShell：`$env:CUDA_VISIBLE_DEVICES="0"`。
-默认100epoch、seed1024，读取last.pt续训；`--resume none`应配新输出目录。
+默认100epoch、seed 1024，读取last.pt续训；`--resume none`应配新输出目录。
 权重输出`runs/<internal_id>/seed_1024/checkpoints/best.pt`。
 单卡累积保持名义全局batch，但不等于多卡SyncBN统计，不承诺训练逐位一致。
 根据显存调整micro，卡数×micro必须整除global batch。
 
 
-原生损失版 Mask2Former 要求 accumulation=1。下列单卡命令使用全局 batch=2，与论文的八卡 batch=80 不同；其余模型支持梯度累积。可通过 `--weight-root`、`--source-root` 指定本地资源路径。
+原生Mask2Former的集合损失尚未实现微批累积归一化，因此要求accumulation=1。其单卡命令使用 **micro=80、global=80**，需要足够显存，不作为24GB单卡的实用推荐；建议采用 **8卡×micro=10**。代码不会自动降低batch。可通过`--weight-root`、`--source-root`指定资源路径。
 
 ```bash
-python train.py --model mask2former --gpus 1 --micro-batch 2 --global-batch 2
+python train.py --model mask2former --gpus 1 --micro-batch 80 --global-batch 80
 ```
+
+[九个模型完整命令](docs/COMMANDS.md)：逐一列出单卡、八卡训练与推理命令。
 
 ## 推理与评价
 
@@ -176,7 +180,7 @@ batch1、无TTA；只接收512×512裁块，不隐式缩放大图。
 ## 重现骨干选型
 
 ```bash
-python dino_prototype_eval_10class.py --models dinov2_vitb14_reg dinov3_vitl16 dinov3_vitl16_sat493m --data-root data --weight-root Pweight --source-root upstream_sources --output backbone_runs/val_seed1024 --device cuda:0 --batch-size 1 --precision fp32 --support-mode all
+python dino_prototype_eval_10class.py --models dinov2_vitb14_reg dinov3_vitl16 dinov3_vitl16_sat493m --data-root data --weight-root Pweight --source-root upstream_sources --output backbone_runs/val_seed 1024 --device cuda:0 --batch-size 1 --precision fp32 --support-mode all
 ```
 
 

@@ -89,14 +89,14 @@
   "color_jitter_probability": 0.5,
   "epochs": 100,
   "seed": 1024,
-  "global_batch_size": 96,
+  "global_batch_size": 80,
   "batch_size_per_device": {
-    "deeplabv3plus_r50": 12,
-    "segformer_mit_b2": 12,
-    "upernet_swin_b": 12,
-    "unetformer_r18": 12,
-    "sam2msnet": 12,
-    "sffnet": 12
+    "deeplabv3plus_r50": 10,
+    "segformer_mit_b2": 10,
+    "upernet_swin_b": 10,
+    "unetformer_r18": 10,
+    "sam2msnet": 10,
+    "sffnet": 10
   },
   "evaluation_batch_size_per_device": 1,
   "learning_rate": {

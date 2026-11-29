@@ -25,7 +25,7 @@ AGFR-DINO freezes DINOv3-L/16 and inserts width-32 adapters after attention and 
 Outputs from blocks 4/11/17/23 (zero-based) are aggregated and reconstructed using RGB–wavelet guidance.
 The figure and implementation use **r=32**.
 
-Table II uses 2,782 test tiles, seed1024; values are percentages.
+Table II uses 2,782 test tiles, seed 1024; values are percentages.
 mIoU/mF1/mAcc average nine foreground classes; OA includes background.
 Background confusions still count against foreground scores.
 
@@ -44,7 +44,7 @@ Background confusions still count against foreground scores.
 
 Full per-class IoU: [CSV](results/benchmark_expanded.csv). Adapter controls: [paper table](results/peft_rows.tex).
 Each result is one validation-selected run, not a mean over seeds.
-Training settings differ by model; see [reproduction details](docs/REPRODUCIBILITY.md).
+All models use global batch 80; model-specific learning rates, losses and precision are listed in [reproduction details](docs/REPRODUCIBILITY.md).
 
 ![Model comparison](assets/qualitative_comparison.png)
 
@@ -73,10 +73,12 @@ The 4,000-query kNN experiment has a different denominator: DINOv2 wins sampled 
 
 ## Installation
 
-Use Python3.10/3.11 and an NVIDIA CUDA GPU; multi-GPU NCCL targets Linux.
-Recorded training: PyTorch2.7.0/CUDA11.8, 8×RTX4090. Local verification: PyTorch2.1.1/CUDA12.1.
+Use Python 3.10/3.11 and an NVIDIA CUDA GPU; multi-GPU NCCL targets Linux.
+Recorded training: PyTorch 2.7.0/CUDA 11.8, 8×RTX4090. Local verification: PyTorch 2.1.1/CUDA 12.1.
 
 ```bash
+git clone https://github.com/zhongwlf/AGFR-DINO.git
+cd AGFR-DINO
 python -m venv .venv
 source .venv/bin/activate
 # Install a CUDA-matched torch/torchvision pair first.
@@ -106,7 +108,7 @@ checkpoints/       # future trained checkpoints
 ```
 
 
-RGB images and same-name single-channel masks are512×512. IDs0–9 are valid;255 is ignored.
+RGB images and same-name single-channel masks are 512×512. IDs0–9 are valid;255 is ignored.
 Source identifiers preceding `__` must be disjoint across splits. See [class schema](configs/classes.json).
 Dataset size:2,036 source images;18,358 tiles (12,620 train /2,956 val /2,782 test).
 
@@ -114,19 +116,19 @@ Dataset size:2,036 source images;18,358 tiles (12,620 train /2,956 val /2,782 te
 
 | CLI ID | Table-II model | Internal checkpoint ID | Global batch | 8-GPU micro batch |
 |---|---|---|---:|---:|
-| `deeplabv3plus` | DeepLabv3+ | `deeplabv3plus_r50` | 96 | 12 |
-| `segformer` | SegFormer | `segformer_mit_b2` | 96 | 12 |
-| `upernet` | UPerNet | `upernet_swin_b` | 96 | 12 |
-| `unetformer` | UNetFormer | `unetformer_r18` | 96 | 12 |
-| `sam2msnet` | SAM2MSNet | `sam2msnet` | 96 | 12 |
-| `sffnet` | SFFNet | `sffnet` | 96 | 12 |
+| `deeplabv3plus` | DeepLabv3+ | `deeplabv3plus_r50` | 80 | 10 |
+| `segformer` | SegFormer | `segformer_mit_b2` | 80 | 10 |
+| `upernet` | UPerNet | `upernet_swin_b` | 80 | 10 |
+| `unetformer` | UNetFormer | `unetformer_r18` | 80 | 10 |
+| `sam2msnet` | SAM2MSNet | `sam2msnet` | 80 | 10 |
+| `sffnet` | SFFNet | `sffnet` | 80 | 10 |
 | `mask2former` | Mask2Former, native set loss | `mask2former_swin_b_native_loss` | 80 | 10 |
 | `lapdino` | LapDINO, no adapters | `lapdino_l16_no_adapter_ce_dice` | 80 | 10 |
 | `agfr_dino` | AGFR-DINO (Ours), dual r32 | `dino_guided_adapter_a_all_dual_r32` | 80 | 10 |
 
 
 All nine IDs use the public CLI; replace `agfr_dino` with any ID above.
-The CLI selects the recorded global batch and computes accumulation for CE+Dice models; native Mask2Former requires accumulation=1 (single-GPU example below).
+All nine models use global batch **80**. CE+Dice models use gradient accumulation when needed; native Mask2Former requires accumulation=1 (single-GPU example below).
 
 ```bash
 python train.py --model agfr_dino --gpus 1 --micro-batch 2 --dry-run
@@ -139,9 +141,9 @@ python train.py --model agfr_dino --gpus 1 --micro-batch 2 --output-root runs
 python train.py --model agfr_dino --gpus 8 --micro-batch 10 --output-root runs
 torchrun --standalone --nnodes=1 --nproc_per_node=8 train.py --model agfr_dino --micro-batch 10 --output-root runs
 
-# Conventional baselines: global96
+# Conventional baselines: global80
 python train.py --model segformer --gpus 1 --micro-batch 2
-torchrun --standalone --nnodes=1 --nproc_per_node=8 train.py --model segformer --micro-batch 12
+torchrun --standalone --nnodes=1 --nproc_per_node=8 train.py --model segformer --micro-batch 10
 
 # Native Mask2Former loss / LapDINO without adapters
 python train.py --model mask2former --gpus 8 --micro-batch 10
@@ -151,17 +153,19 @@ python train.py --model lapdino --gpus 8 --micro-batch 10
 
 `--dry-run` needs no data/GPU; `--check-only` requires installed training data and pretrained resources.
 Use `CUDA_VISIBLE_DEVICES` to select devices (PowerShell: `$env:CUDA_VISIBLE_DEVICES="0"`).
-Defaults:100 epochs, seed1024. Resume reads `last.pt`; use `--resume none` with a new output folder.
+Defaults:100 epochs, seed 1024. Resume reads `last.pt`; use `--resume none` with a new output folder.
 Checkpoints: `runs/<internal_id>/seed_1024/checkpoints/best.pt`.
 Single-GPU accumulation preserves nominal global batch, **not** multi-GPU SyncBN statistics or bitwise training.
 GPU count×micro must divide global batch; adjust micro for memory.
 
 
-Native Mask2Former requires accumulation=1. Its single-GPU example below uses global batch 2, which differs from the reported 8-GPU batch 80. Other models support accumulation. Resource paths can be overridden with `--weight-root` and `--source-root`.
+Native Mask2Former requires accumulation=1 because its set-loss normalization is not implemented for micro-batch accumulation. Its single-GPU command therefore uses **micro=80, global=80** and requires enough GPU memory; it is not a practical recommendation for a 24-GB GPU. Prefer **8 GPUs × micro=10**. No automatic batch reduction occurs. Resource paths can be set with `--weight-root` and `--source-root`.
 
 ```bash
-python train.py --model mask2former --gpus 1 --micro-batch 2 --global-batch 2
+python train.py --model mask2former --gpus 1 --micro-batch 80 --global-batch 80
 ```
+
+[Complete commands for all nine models](docs/COMMANDS.md): single GPU, eight GPUs and inference.
 
 ## Inference
 
@@ -177,13 +181,13 @@ python infer.py --model mask2former --checkpoint checkpoints/mask2former/best.pt
 All nine IDs are supported. Omit `--masks` for unlabeled inference; `--no-save-images` computes metrics only.
 Outputs: `mask_id/`, `mask_color/`, `overlay/`, `confusion_matrix.csv`, `metrics.json`.
 Recorded inference precision is preserved: AMP/TF32 for six conventional baselines; FP32 task modules/BF16 DINO for advanced models.
-Batch1, no TTA. Input must be512×512; no silent large-image resizing.
+Batch1, no TTA. Input must be 512×512; no silent large-image resizing.
 `Road` merges classes3/4/6 before IoU; this differs from off-road class IoU and mean road-type IoU.
 
 ## Reproduce backbone selection
 
 ```bash
-python dino_prototype_eval_10class.py --models dinov2_vitb14_reg dinov3_vitl16 dinov3_vitl16_sat493m --data-root data --weight-root Pweight --source-root upstream_sources --output backbone_runs/val_seed1024 --device cuda:0 --batch-size 1 --precision fp32 --support-mode all
+python dino_prototype_eval_10class.py --models dinov2_vitb14_reg dinov3_vitl16 dinov3_vitl16_sat493m --data-root data --weight-root Pweight --source-root upstream_sources --output backbone_runs/val_seed 1024 --device cuda:0 --batch-size 1 --precision fp32 --support-mode all
 ```
 
 

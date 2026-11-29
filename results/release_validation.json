@@ -98,56 +98,85 @@
   "training_resource_preflight": [
     {
       "model": "deeplabv3plus",
-      "preflight_passed": true
+      "world_size": 8,
+      "micro_batch": 10,
+      "global_batch": 80,
+      "passed": true
     },
     {
       "model": "segformer",
-      "preflight_passed": true
+      "world_size": 8,
+      "micro_batch": 10,
+      "global_batch": 80,
+      "passed": true
     },
     {
       "model": "upernet",
-      "preflight_passed": true
+      "world_size": 8,
+      "micro_batch": 10,
+      "global_batch": 80,
+      "passed": true
     },
     {
       "model": "unetformer",
-      "preflight_passed": true
+      "world_size": 8,
+      "micro_batch": 10,
+      "global_batch": 80,
+      "passed": true
     },
     {
       "model": "sam2msnet",
-      "preflight_passed": true
+      "world_size": 8,
+      "micro_batch": 10,
+      "global_batch": 80,
+      "passed": true
     },
     {
       "model": "sffnet",
-      "preflight_passed": true
+      "world_size": 8,
+      "micro_batch": 10,
+      "global_batch": 80,
+      "passed": true
     },
     {
       "model": "mask2former",
-      "preflight_passed": true
+      "world_size": 8,
+      "micro_batch": 10,
+      "global_batch": 80,
+      "passed": true
     },
     {
       "model": "lapdino",
-      "preflight_passed": true
+      "world_size": 8,
+      "micro_batch": 10,
+      "global_batch": 80,
+      "passed": true
     },
     {
       "model": "agfr_dino",
-      "preflight_passed": true
+      "world_size": 8,
+      "micro_batch": 10,
+      "global_batch": 80,
+      "passed": true
     }
   ],
-  "native_mask2former_single_gpu_preflight": {
-    "micro_batch": 2,
-    "global_batch": 2,
-    "accumulation": 1
-  },
   "source_fingerprint_checks": [
     "dino_adapter_layouts",
     "dino_adapter_controls",
     "mask2former_native"
   ],
-  "unit_tests": "4 passed: batch planning, native loss accumulation rejection, merged Road and background confusion",
+  "unit_tests": "5 passed: all-model batch-80 defaults, launch plans, native accumulation rejection, merged Road and background confusion",
   "limitations": [
     "No full retraining or full-test rerun during packaging.",
     "No multi-GPU execution in this local validation.",
     "Mask2Former validation used the pinned Transformers 4.44.2 runtime.",
     "One test tile per model establishes checkpoint and inference compatibility, not a full benchmark rerun."
-  ]
+  ],
+  "native_mask2former_single_gpu_preflight": {
+    "micro_batch": 80,
+    "global_batch": 80,
+    "accumulation": 1,
+    "GPU_allocation": false,
+    "passed": true
+  }
 }

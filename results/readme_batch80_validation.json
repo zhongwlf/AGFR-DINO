@@ -1,0 +1,79 @@
+{
+  "date": "2026-11-29",
+  "models": 9,
+  "commands_checked": 27,
+  "unit_tests_passed": 5,
+  "global_batch": 80,
+  "readme_result_tables_match_manuscript": true,
+  "training_resource_preflight": [
+    {
+      "model": "deeplabv3plus",
+      "world_size": 8,
+      "micro_batch": 10,
+      "global_batch": 80,
+      "passed": true
+    },
+    {
+      "model": "segformer",
+      "world_size": 8,
+      "micro_batch": 10,
+      "global_batch": 80,
+      "passed": true
+    },
+    {
+      "model": "upernet",
+      "world_size": 8,
+      "micro_batch": 10,
+      "global_batch": 80,
+      "passed": true
+    },
+    {
+      "model": "unetformer",
+      "world_size": 8,
+      "micro_batch": 10,
+      "global_batch": 80,
+      "passed": true
+    },
+    {
+      "model": "sam2msnet",
+      "world_size": 8,
+      "micro_batch": 10,
+      "global_batch": 80,
+      "passed": true
+    },
+    {
+      "model": "sffnet",
+      "world_size": 8,
+      "micro_batch": 10,
+      "global_batch": 80,
+      "passed": true
+    },
+    {
+      "model": "mask2former",
+      "world_size": 8,
+      "micro_batch": 10,
+      "global_batch": 80,
+      "passed": true
+    },
+    {
+      "model": "lapdino",
+      "world_size": 8,
+      "micro_batch": 10,
+      "global_batch": 80,
+      "passed": true
+    },
+    {
+      "model": "agfr_dino",
+      "world_size": 8,
+      "micro_batch": 10,
+      "global_batch": 80,
+      "passed": true
+    }
+  ],
+  "inference_architectures_and_checkpoints_unchanged": true,
+  "limitations": [
+    "No new training or full-test run was performed.",
+    "Multi-GPU configurations were preflight-checked, not executed.",
+    "Native Mask2Former requires accumulation=1; single-GPU micro-batch 80 requires sufficient VRAM."
+  ]
+}

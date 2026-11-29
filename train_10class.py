@@ -71,16 +71,16 @@ CONFIG: dict[str, Any] = {
     "color_jitter": (0.2, 0.2, 0.2, 0.05),
     "color_jitter_probability": 0.5,
     # Optimization protocol.
-    "epochs": 120,
-    "seed": 42,
-    "global_batch_size": 32,
+    "epochs": 100,
+    "seed": 1024,
+    "global_batch_size": 80,
     "batch_size_per_device": {
-        "deeplabv3plus_r50": 4,
-        "segformer_mit_b2": 4,
-        "upernet_swin_b": 4,  # if 24 GB OOM: set 2 (accumulation becomes 2 on 8 GPUs)
-        "unetformer_r18": 4,
-        "sam2msnet": 4,
-        "sffnet": 1,
+        "deeplabv3plus_r50": 10,
+        "segformer_mit_b2": 10,
+        "upernet_swin_b": 10,
+        "unetformer_r18": 10,
+        "sam2msnet": 10,
+        "sffnet": 10,
     },
     "evaluation_batch_size_per_device": 1,
     "learning_rate": {

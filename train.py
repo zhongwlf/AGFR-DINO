@@ -26,12 +26,15 @@ def main(argv=None):
     p=parser();a=p.parse_args(argv)
     internal,family,global_default,micro_default=MODELS[a.model]
     world=int(os.environ.get('WORLD_SIZE',a.gpus))
-    micro=a.micro_batch if a.micro_batch is not None else (micro_default if world>1 else 2)
     glob=a.global_batch if a.global_batch is not None else global_default
+    if min(world,glob)<1:
+        p.error('GPU count and global batch must be positive.')
+    default_micro=glob//world if family=='mask2former_native' else (micro_default if world>1 else 2)
+    micro=a.micro_batch if a.micro_batch is not None else default_micro
     if min(world,micro,glob,a.epochs)<1 or glob%(world*micro):
         p.error('Require positive counts and global_batch divisible by world_size * micro_batch.')
     if family=='mask2former_native' and glob!=world*micro:
-        p.error('Native Mask2Former requires accumulation=1. For one GPU use --micro-batch 2 --global-batch 2 (different training budget), or a micro-batch of 80 if memory permits.')
+        p.error('Native Mask2Former requires accumulation=1: use 8 GPUs x micro-batch 10 for global batch 80, or one GPU x micro-batch 80 only if memory permits. Micro-batch accumulation is not implemented for the native set-loss normalization.')
     plan=dict(model=a.model,internal_id=internal,world_size=world,micro_batch=micro,
               accumulation=glob//(world*micro),global_batch=glob,epochs=a.epochs,seed=a.seed,
               selection='validation foreground mIoU',data_root=str(a.data_root),output_root=str(a.output_root))

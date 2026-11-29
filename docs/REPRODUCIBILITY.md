@@ -8,8 +8,9 @@ New public runs retain current-code fingerprint and resume checks.
 
 All models:100 maximum epochs, seed1024, AdamW, weight decay0.01, warm-up1500 updates, cosine to1e-6.
 DeepLabv3+/UNetFormer/SAM2MSNet lr1e-4; others6e-5.
-Six conventional baselines:global96,8×micro12, AMP and TF32 enabled.
-AGFR-DINO/LapDINO/Mask2Former:global80,8×micro10, TF32 disabled.
+All nine models: global batch 80 (8 GPUs × micro-batch 10).
+Six conventional baselines: AMP and TF32 enabled.
+AGFR-DINO/LapDINO/Mask2Former: TF32 disabled.
 Advanced task eval FP32; DINO BF16.
 AGFR-DINO:4,089,874 trainable parameters, including3,145,728 adapters;303,154,176 frozen backbone parameters.
 Native Mask2Former: Hungarian matching, class/mask/Dice2/5/5 and auxiliary losses.
@@ -27,3 +28,6 @@ G:/inference_results/test_seed1024 was inspected and contains historical 11-clas
 those results are excluded from the ten-class release.
 No full retraining/full-test rerun is claimed during packaging.
 results/release_validation.json records command/import/checkpoint smoke checks and limits.
+
+Native Mask2Former does not support gradient accumulation in this release. Single GPU requires micro-batch 80 to retain global batch 80 and sufficient VRAM; eight GPUs with micro-batch 10 is recommended.
+所有模型全局batch统一为80；多卡命令以8×10为准。其余八个CE+Dice模型可在单卡使用2×40次累积。

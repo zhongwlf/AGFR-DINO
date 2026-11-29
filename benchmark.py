@@ -1,13 +1,13 @@
-"""Public model IDs and recorded training budgets (no GPU import)."""
+"""Public model IDs and unified batch-80 training defaults (no GPU import)."""
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 MODELS = {
-    'deeplabv3plus': ('deeplabv3plus_r50', 'baseline', 96, 12),
-    'segformer': ('segformer_mit_b2', 'baseline', 96, 12),
-    'upernet': ('upernet_swin_b', 'baseline', 96, 12),
-    'unetformer': ('unetformer_r18', 'baseline', 96, 12),
-    'sam2msnet': ('sam2msnet', 'baseline', 96, 12),
-    'sffnet': ('sffnet', 'baseline', 96, 12),
+    'deeplabv3plus': ('deeplabv3plus_r50', 'baseline', 80, 10),
+    'segformer': ('segformer_mit_b2', 'baseline', 80, 10),
+    'upernet': ('upernet_swin_b', 'baseline', 80, 10),
+    'unetformer': ('unetformer_r18', 'baseline', 80, 10),
+    'sam2msnet': ('sam2msnet', 'baseline', 80, 10),
+    'sffnet': ('sffnet', 'baseline', 80, 10),
     'mask2former': ('mask2former_swin_b_native_loss', 'mask2former_native', 80, 10),
     'lapdino': ('lapdino_l16_no_adapter_ce_dice', 'dino_adapter_controls', 80, 10),
     'agfr_dino': ('dino_guided_adapter_a_all_dual_r32', 'dino_adapter_layouts', 80, 10),
