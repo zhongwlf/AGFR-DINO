@@ -187,7 +187,7 @@ Batch1, no TTA. Input must be 512×512; no silent large-image resizing.
 ## Reproduce backbone selection
 
 ```bash
-python dino_prototype_eval_10class.py --models dinov2_vitb14_reg dinov3_vitl16 dinov3_vitl16_sat493m --data-root data --weight-root Pweight --source-root upstream_sources --output backbone_runs/val_seed 1024 --device cuda:0 --batch-size 1 --precision fp32 --support-mode all
+python dino_prototype_eval_10class.py --models dinov2_vitb14_reg dinov3_vitl16 dinov3_vitl16_sat493m --data-root data --weight-root Pweight --source-root upstream_sources --output backbone_runs/val_seed1024 --device cuda:0 --batch-size 1 --precision fp32 --support-mode all
 ```
 
 

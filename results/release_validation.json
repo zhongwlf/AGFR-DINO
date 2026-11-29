@@ -165,7 +165,7 @@
     "dino_adapter_controls",
     "mask2former_native"
   ],
-  "unit_tests": "5 passed: all-model batch-80 defaults, launch plans, native accumulation rejection, merged Road and background confusion",
+  "unit_tests": "6 passed, including CLI parsing for both README files and backbone-selection command",
   "limitations": [
     "No full retraining or full-test rerun during packaging.",
     "No multi-GPU execution in this local validation.",

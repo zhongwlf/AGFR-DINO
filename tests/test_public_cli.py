@@ -2,6 +2,8 @@
 import contextlib
 import io
 import json
+import re
+import shlex
 from pathlib import Path
 import sys
 import unittest
@@ -41,6 +43,24 @@ class PublicContract(unittest.TestCase):
             self.plan('--model','mask2former','--micro-batch','2')
         self.assertEqual(self.plan('--model','mask2former')['micro_batch'],80)
         self.assertEqual(self.plan('--model','mask2former','--gpus','8')['accumulation'],1)
+
+    def test_bilingual_readme_commands(self):
+        import infer
+        import dino_prototype_eval_10class as prototype
+        for name in ('README.md','README.zh-CN.md'):
+            text=(train.ROOT/name).read_text(encoding='utf-8')
+            for block in re.findall(r'```bash\n(.*?)\n```',text,re.S):
+                for line in block.splitlines():
+                    tokens=shlex.split(line,comments=True)
+                    if 'train.py' in tokens:
+                        args=tokens[tokens.index('train.py')+1:]
+                        if tokens[0]=='torchrun':args+=['--gpus','8']
+                        self.assertEqual(self.plan(*args)['global_batch'],80)
+                    elif 'infer.py' in tokens:
+                        infer.parser().parse_args(tokens[tokens.index('infer.py')+1:])
+                    elif 'dino_prototype_eval_10class.py' in tokens:
+                        args=prototype.parser().parse_args(tokens[2:])
+                        self.assertEqual(args.output.name,'val_seed1024')
 
     def test_merged_road_does_not_penalize_subtype_confusion(self):
         cm=np.eye(10,dtype=np.int64)*10

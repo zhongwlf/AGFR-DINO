@@ -2,7 +2,7 @@
   "date": "2026-11-29",
   "models": 9,
   "commands_checked": 27,
-  "unit_tests_passed": 5,
+  "unit_tests_passed": 6,
   "global_batch": 80,
   "readme_result_tables_match_manuscript": true,
   "training_resource_preflight": [
@@ -75,5 +75,6 @@
     "No new training or full-test run was performed.",
     "Multi-GPU configurations were preflight-checked, not executed.",
     "Native Mask2Former requires accumulation=1; single-GPU micro-batch 80 requires sufficient VRAM."
-  ]
+  ],
+  "bilingual_readme_commands_parsed": true
 }
