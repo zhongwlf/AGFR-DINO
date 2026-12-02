@@ -22,9 +22,9 @@ else:
 
 CLASS_NAMES = ["background", "forest", "grassland", "asphalt_road", "concrete_road",
                "building", "offroad_road", "water", "sand", "ice_snow"]
-LABELS = ["beijing", "shulin", "caodi", "baiyoulu", "shuinilu", "jianzhu",
-          "yueyedaolu", "shuiti", "shadi", "bingxuedi"]
-LABELS_ZH = ["背景", "树林", "草地", "柏油路", "水泥路", "建筑", "越野道路", "水体", "沙地", "冰雪地"]
+LABELS = ["background", "forest", "grassland", "asphalt_road", "concrete_road", "building",
+          "offroad_road", "water", "sand", "ice_snow"]
+LABELS_EN = ["Background", "Forest", "Grassland", "Asphalt road", "Concrete road", "Building", "Off-road", "Water", "Sand", "Ice/snow"]
 OLD_TO_NEW = (0, 1, 2, 3, 4, 5, 6, 6, 7, 8, 9)
 IGNORE_INDEX = 255
 IGNORE_COLOR = (255, 0, 255)
@@ -182,7 +182,7 @@ def convert_dataset(data_root: Path, *, overwrite=False):
         for i in range(10):
             containing = sum(int(p[i] > 0) for p in source_pixels.values())
             row = {"split": split, "class_id": i, "label": LABELS[i], "name": CLASS_NAMES[i],
-                   "label_zh": LABELS_ZH[i], "color_rgb": ",".join(map(str, PALETTE[i])),
+                   "label_en": LABELS_EN[i], "color_rgb": ",".join(map(str, PALETTE[i])),
                    "pixels": int(pixels[i]), "pixel_percent": 100 * int(pixels[i]) / max(1, int(pixels.sum())),
                    "sources_containing": containing, "source_presence_percent": 100 * containing / len(source_pixels),
                    "tiles_containing": int(tile_presence[i]), "tile_presence_percent": 100 * int(tile_presence[i]) / len(masks)}

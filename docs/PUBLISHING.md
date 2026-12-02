@@ -1,4 +1,4 @@
-# Upload preparation / 上传准备
+# Upload preparation
 
 Repository: https://github.com/zhongwlf/AGFR-DINO
 

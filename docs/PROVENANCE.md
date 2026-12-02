@@ -1,4 +1,4 @@
-# Provenance / 来源
+# Provenance
 
 The release was assembled from the ten-class project and the current manuscript on 2026-11-29.
 Table-II aggregates come from the manuscript data_snapshot/benchmark_expanded.csv;
@@ -14,4 +14,4 @@ removal of unpublished model-specific branches, and portable loading of trusted 
 Numerical kernels and model shapes are retained. The release source hashes therefore differ
 from original run receipts. Third-party revisions/licenses are retained in their source folders.
 
-原始实验和论文未被修改。发布包不含训练数据、测试裁块、标签、权重、私有下载令牌或特征缓存；assets/ 仅包含论文结果展示图。
+The original experiments and manuscript have not been modified. The release package excludes training data, test tiles, labels, weights, private download tokens and feature caches. The `assets/` directory contains only figures illustrating the paper results.

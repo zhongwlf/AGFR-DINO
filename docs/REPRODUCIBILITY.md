@@ -1,4 +1,4 @@
-# Reproduction / 复现
+# Reproduction
 
 Public CLIs dispatch to existing training kernels and architectures. Unpublished model-specific code is removed;
 shared helper filenames remain for import/checkpoint compatibility.
@@ -30,4 +30,4 @@ No full retraining/full-test rerun is claimed during packaging.
 results/release_validation.json records command/import/checkpoint smoke checks and limits.
 
 Native Mask2Former does not support gradient accumulation in this release. Single GPU requires micro-batch 80 to retain global batch 80 and sufficient VRAM; eight GPUs with micro-batch 10 is recommended.
-所有模型全局batch统一为80；多卡命令以8×10为准。其余八个CE+Dice模型可在单卡使用2×40次累积。
+All models use global batch 80; multi-GPU commands use 8 GPUs with micro-batch 10. The other eight CE+Dice models can use a single GPU with micro-batch 2 and 40 gradient accumulation steps.

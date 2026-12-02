@@ -160,7 +160,7 @@ class SFFNet(nn.Module):
         h, w = x.size()[-2:]
 
         res1,res2,res3,res4 = self.backbone(x)
-        #print("编码器输出的shape")
+        #print("Encoder output shapes")
         #print(res1.shape,res2.shape,res3.shape,res4.shape)
         res1h,res1w = res1.size()[-2:]
 

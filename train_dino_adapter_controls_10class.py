@@ -7,7 +7,8 @@ import sys
 from terrainseg.dino_d0 import ROOT
 from terrainseg.dino_adapter_controls_10class import VARIANTS,check_training,train_experiment,validate_output
 
-#请你帮我补齐 Attention-only 两组。训练配置不变，写好之后ssh传输至服务器，由我启动训练。
+# Complete the two Attention-only groups without changing the training configuration.
+# Transfer the updated code to the server via SSH; training is started manually.
 def parser():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--models',nargs='+',choices=VARIANTS,default=list(VARIANTS))

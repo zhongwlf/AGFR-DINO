@@ -1,9 +1,8 @@
-# Reported results / 论文结果
+# Reported results
 
-- benchmark_expanded.csv: Table II, nine models, pooled 2,782 ten-class test tiles, one seed (1024). Metrics in percent; class order is configs/classes.json. mIoU9/mF1_9/mAcc9 exclude background from the macro average; OA includes it.
-- benchmark_rows.tex: exact formatted Table-II rows. Column order: model; Forest, Grassland, Asphalt, Concrete, Building, Off-road, Water, Sand, Ice/snow IoU; mIoU, mF1, OA, mAcc.
-- peft_rows.tex: Table-III rows. Column order: variant, blocks, position/target, bottleneck width or LoRA rank, trainable parameters (M), mIoU, mF1, OA, mAcc, merged Road IoU. A–G are adapters; H is Q/K/V/O LoRA rank16; Ours uses 24 blocks, both positions, width32. Labels follow the final paper, not historical experiment letters.
-- backbone_selection/: frozen-feature TRAIN-prototype / full-VAL and sampled kNN results; see ../docs/BACKBONE_SELECTION.md. These are not trained-model test scores.
-- release_validation.json: packaging checks only; not a new training experiment.
+- [benchmark_expanded.csv](benchmark_expanded.csv): per-class Table II results for nine models evaluated on 2,782 test tiles with seed 1024. Metrics are percentages. mIoU, mF1 and mAcc are macro averages over nine foreground classes; OA includes background. Background confusions still count as foreground errors.
+- [benchmark_rows.tex](benchmark_rows.tex): formatted Table II results. All nine models use global batch 80; see the [reproduction details](../docs/REPRODUCIBILITY.md) for learning rates, losses and precision settings.
+- [peft_rows.tex](peft_rows.tex): adapter ablation table. The released AGFR-DINO architecture, code and configurations use width-32 adapters after attention and FFN residuals in all 24 DINOv3-L/16 blocks. `Road` IoU merges classes 3/4/6 before evaluation; it is neither the off-road class IoU nor the mean IoU of the three road classes.
+- [backbone_selection/](backbone_selection/): completed frozen-backbone selection experiments. Only training labels are used to fit class prototypes, and all 2,956 validation tiles are evaluated. These are separate from the trained-model test results in Table II. The 4,000-query sampled kNN results use a different evaluation protocol; see the [selection protocol](../docs/BACKBONE_SELECTION.md).
 
-表Ⅱ采用当前十类测试结果；历史十一类实验未混入。表Ⅲ最后一列是合并三个道路类别后计算的 Road IoU，不是三个道路子类 IoU 的平均值。特征选型使用验证集，与表Ⅱ测试集结果分别展示。
+The dataset and trained weights will be released after paper acceptance. Paper visualizations are for presenting results and do not constitute a dataset release. See the [main README](../README.md#method-and-reported-results) for the reported tables and figures.

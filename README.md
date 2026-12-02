@@ -1,20 +1,22 @@
-# AGFR-DINO: Aerial Terrain Understanding for UGVs
+# AGFR-DINO: Fine-Grained Aerial Terrain Segmentation for UGVs
 
-[English](README.md) | [简体中文](README.zh-CN.md)
+[English](README.md) | [Simplified Chinese](README.zh-CN.md)
 
-Code for **Fine-Grained Aerial Terrain Understanding for UGVs: A Semantic Segmentation Dataset and Benchmark**.
-AGFR-DINO means **Adaptive Guided Feature Reconstruction with DINO**.
+Code for **Fine-Grained Aerial Terrain Segmentation for UGVs: A Dataset and Foundation Model Adaptation**.
+The proposed model is **Adaptive Guided Feature Reconstruction with DINO (AGFR-DINO)**.
 Our UAV-view dataset distinguishes typical urban and off-road surfaces (asphalt, concrete and unpaved roads),
-with multi-region, four-season and day/night coverage. Planning is an application background.
+with multi-region, four-season and day/night coverage. Semantic segmentation provides fine-grained
+terrain analysis, using semantics to connect UGVs with terrain properties and support future
+complex cost-map construction and embodied planning for UGVs.
 
 [GitHub repository](https://github.com/zhongwlf/AGFR-DINO)
 
 ## Release status
 
-Code for the nine models in Table II and selected aggregate results are provided.
+Code for the nine models in Table II, selected paper figures and tables, and aggregate experimental results are provided.
 **The dataset and trained benchmark weights will be released after paper acceptance.**
 No dataset tiles, masks, pretrained weights or trained weights are bundled.
-Folders are retained using `.gitkeep`. See [downloads](docs/DOWNLOADS.md) for forthcoming releases and official pretraining links.
+Folders are retained using `.gitkeep`. Release links will be added to the [download instructions](docs/DOWNLOADS.md).
 Qualitative assets are selected paper figures, not the dataset distribution.
 
 ## Method and reported results
@@ -23,7 +25,7 @@ Qualitative assets are selected paper figures, not the dataset distribution.
 
 AGFR-DINO freezes DINOv3-L/16 and inserts width-32 adapters after attention and FFN residuals in all 24 blocks.
 Outputs from blocks 4/11/17/23 (zero-based) are aggregated and reconstructed using RGB–wavelet guidance.
-The figure and implementation use **r=32**.
+The architecture figure, released code and configurations all use **r=32**.
 
 Table II uses 2,782 test tiles, seed 1024; values are percentages.
 mIoU/mF1/mAcc average nine foreground classes; OA includes background.
@@ -43,7 +45,6 @@ Background confusions still count against foreground scores.
 
 
 Full per-class IoU: [CSV](results/benchmark_expanded.csv). Adapter controls: [paper table](results/peft_rows.tex).
-Each result is one validation-selected run, not a mean over seeds.
 All models use global batch 80; model-specific learning rates, losses and precision are listed in [reproduction details](docs/REPRODUCIBILITY.md).
 
 ![Model comparison](assets/qualitative_comparison.png)
@@ -51,11 +52,11 @@ All models use global batch 80; model-specific learning rates, losses and precis
 ![Adapter diagnostic](assets/adapter_feature_affinity_case1704.png)
 
 The adapter image is a selected concrete-road test example. Ground truth selects a diagnostic reference patch only;
-the cosine maps share a reference location and color scale. It is not an attention map or a full-dataset occlusion score.
+the cosine maps share a reference location and color scale.
 
 ## Why DINOv3-L/16?
 
-The existing frozen-feature selection experiment builds prototypes from train labels and evaluates segmentation on
+The completed frozen-backbone selection experiment uses only training labels to fit class prototypes and evaluates segmentation on
 all **2,956 validation tiles**. It is separate from Table-II trained-model test scores.
 
 | Frozen backbone | Full-val mIoU | Full-val off-road IoU | Full-val OA | Sampled kNN mIoU | Sampled kNN off-road IoU |
@@ -108,9 +109,9 @@ checkpoints/       # future trained checkpoints
 ```
 
 
-RGB images and same-name single-channel masks are 512×512. IDs0–9 are valid;255 is ignored.
+Images and same-name single-channel ID masks are 512×512. IDs 0–9 are valid; 255 is ignored.
 Source identifiers preceding `__` must be disjoint across splits. See [class schema](configs/classes.json).
-Dataset size:2,036 source images;18,358 tiles (12,620 train /2,956 val /2,782 test).
+Dataset size: 2,036 source images; 18,358 tiles (12,620 train / 2,956 validation / 2,782 test).
 
 ## Single-GPU and multi-GPU training
 
@@ -122,8 +123,8 @@ Dataset size:2,036 source images;18,358 tiles (12,620 train /2,956 val /2,782 te
 | `unetformer` | UNetFormer | `unetformer_r18` | 80 | 10 |
 | `sam2msnet` | SAM2MSNet | `sam2msnet` | 80 | 10 |
 | `sffnet` | SFFNet | `sffnet` | 80 | 10 |
-| `mask2former` | Mask2Former, native set loss | `mask2former_swin_b_native_loss` | 80 | 10 |
-| `lapdino` | LapDINO, no adapters | `lapdino_l16_no_adapter_ce_dice` | 80 | 10 |
+| `mask2former` | Mask2Former | `mask2former_swin_b` | 80 | 10 |
+| `lapdino` | LapDINO | `lapdino_l16_ce_dice` | 80 | 10 |
 | `agfr_dino` | AGFR-DINO (Ours), dual r32 | `dino_guided_adapter_a_all_dual_r32` | 80 | 10 |
 
 
@@ -151,9 +152,9 @@ python train.py --model lapdino --gpus 8 --micro-batch 10
 ```
 
 
-`--dry-run` needs no data/GPU; `--check-only` requires installed training data and pretrained resources.
+`--dry-run` only prints the configuration without accessing data or a GPU; `--check-only` requires installed training data and pretrained resources.
 Use `CUDA_VISIBLE_DEVICES` to select devices (PowerShell: `$env:CUDA_VISIBLE_DEVICES="0"`).
-Defaults:100 epochs, seed 1024. Resume reads `last.pt`; use `--resume none` with a new output folder.
+Defaults: 100 epochs, seed 1024. Resume reads `last.pt`; use `--resume none` with a new output folder.
 Checkpoints: `runs/<internal_id>/seed_1024/checkpoints/best.pt`.
 Single-GPU accumulation preserves nominal global batch, **not** multi-GPU SyncBN statistics or bitwise training.
 GPU count×micro must divide global batch; adjust micro for memory.
@@ -167,7 +168,7 @@ python train.py --model mask2former --gpus 1 --micro-batch 80 --global-batch 80
 
 [Complete commands for all nine models](docs/COMMANDS.md): single GPU, eight GPUs and inference.
 
-## Inference
+## Inference and evaluation
 
 Use trusted project checkpoints: original conventional-baseline bundles include optimizer metadata and native paths.
 
@@ -181,8 +182,8 @@ python infer.py --model mask2former --checkpoint checkpoints/mask2former/best.pt
 All nine IDs are supported. Omit `--masks` for unlabeled inference; `--no-save-images` computes metrics only.
 Outputs: `mask_id/`, `mask_color/`, `overlay/`, `confusion_matrix.csv`, `metrics.json`.
 Recorded inference precision is preserved: AMP/TF32 for six conventional baselines; FP32 task modules/BF16 DINO for advanced models.
-Batch1, no TTA. Input must be 512×512; no silent large-image resizing.
-`Road` merges classes3/4/6 before IoU; this differs from off-road class IoU and mean road-type IoU.
+Batch size 1, no TTA. Input must be 512×512; no silent large-image resizing.
+`Road` merges classes 3/4/6 before IoU; this differs from off-road class IoU and mean road-type IoU.
 
 ## Reproduce backbone selection
 
@@ -191,12 +192,12 @@ python dino_prototype_eval_10class.py --models dinov2_vitb14_reg dinov3_vitl16 d
 ```
 
 
-One process/GPU, no optimizer; do not use torchrun. See [selection details](docs/BACKBONE_SELECTION.md).
+Use a single GPU and a single process, with no training or optimizer; do not use torchrun. See [selection details](docs/BACKBONE_SELECTION.md).
 
 ## License and attribution
 
 Project-owned code is MIT. Third-party code retains its own terms, including UNetFormer GPL-3.0,
 NVIDIA SegFormer research terms and DINO licenses. See [notices](THIRD_PARTY_NOTICES.md).
 SAM2MS/SFFNet upstream license metadata still needs confirmation before public distribution.
-LapDINO is this project's paper-based L/16 implementation without adapters, not verified author code.
+LapDINO is this project's paper-based L/16 implementation without adapters, rather than a reproduction of the official code.
 SAM2MSNet is the ten-class benchmark adaptation. Formal paper citation/download URLs will follow acceptance.

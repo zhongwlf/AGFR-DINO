@@ -5,7 +5,7 @@
 对应论文 **Fine-Grained Aerial Terrain Understanding for UGVs: A Semantic Segmentation Dataset and Benchmark**。
 AGFR-DINO全称为**Adaptive Guided Feature Reconstruction with DINO**。
 数据集区分UGV城市与越野行驶的典型道路：柏油、水泥及非铺装越野道路，覆盖多地区、四季和昼夜；
-规划仅作为应用背景。
+通过语义分割实现对地表的细粒度分析，以语义为媒介，连接无人车和地表各种属性，可为下一步的无人车复杂代价图构建，具身规划提供支撑。
 
 [GitHub 项目主页](https://github.com/zhongwlf/AGFR-DINO)
 
@@ -41,14 +41,13 @@ OA包含背景；背景混淆仍计入前景误差。
 
 
 [逐类CSV](results/benchmark_expanded.csv)；[Adapter消融表](results/peft_rows.tex)。
-结果来自单次训练、按验证集选择的checkpoint，不是多seed均值；所有模型全局batch均为80；学习率、损失和精度设置见[复现说明](docs/REPRODUCIBILITY.md)。
+所有模型全局batch均为80；学习率、损失和精度设置见[复现说明](docs/REPRODUCIBILITY.md)。
 
 ![预测对比](assets/qualitative_comparison.png)
 
 ![Adapter特征](assets/adapter_feature_affinity_case1704.png)
 
 热力图为单个水泥道路测试样例，GT仅选择诊断参考patch，余弦参考位置和色标一致。
-它不是注意力图，也不代表整个测试集的遮挡性能统计。
 
 ## 为什么选择DINOv3-L/16
 
@@ -116,8 +115,8 @@ checkpoints/       # future trained checkpoints
 | `unetformer` | UNetFormer | `unetformer_r18` | 80 | 10 |
 | `sam2msnet` | SAM2MSNet | `sam2msnet` | 80 | 10 |
 | `sffnet` | SFFNet | `sffnet` | 80 | 10 |
-| `mask2former` | Mask2Former, native set loss | `mask2former_swin_b_native_loss` | 80 | 10 |
-| `lapdino` | LapDINO, no adapters | `lapdino_l16_no_adapter_ce_dice` | 80 | 10 |
+| `mask2former` | Mask2Former  | `mask2former_swin_b` | 80 | 10 |
+| `lapdino` | LapDINO | `lapdino_l16_ce_dice` | 80 | 10 |
 | `agfr_dino` | AGFR-DINO (Ours), dual r32 | `dino_guided_adapter_a_all_dual_r32` | 80 | 10 |
 
 

@@ -1,11 +1,11 @@
-# Downloads / 下载
+# Downloads
 
-**Dataset and trained benchmark weights: available after acceptance / 数据与训练权重接收后公开。**
+**Dataset and trained benchmark weights: available after paper acceptance.**
 downloads.json intentionally has null release URLs. Replace them after actual publication.
 Data: data/{train,val,test}/{img,mask10}/; released checkpoints:checkpoints/<CLI_ID>/best.pt.
 Locally trained checkpoints:runs/<internal_id>/seed_1024/checkpoints/best.pt.
 
-## Official pretrained weights / 官方预训练权重
+## Official pretrained weights
 
 Place separately in Pweight/. These are not trained benchmark weights.
 Keep tokens and signed download URLs private.
@@ -28,8 +28,8 @@ DINOv3 source revision6876159a11b4df116f30f667f8c9888617df0751;
 DINOv2 revision7764ea0f912e53c92e82eb78a2a1631e92725fc8.
 Original D0_SOURCE.json records revisions and compatibility patch.
 
-## Availability check / 可用性核查
+## Availability check
 
 Official links were checked on 2026-11-29. The five direct checkpoint links returned HTTP 200 to header requests; the SAM2, DINOv3 and timm model pages were reachable. Weight files were not downloaded during this check. Use the DINOv3 official page to complete any required access request and license steps; authenticated or signed download URLs are not included here.
 
-官方预训练链接已核查可访问；DINOv3通过官方页面申请或获取原生权重。数据集与训练后权重尚未发布，downloads.json中的null是明确的待发布占位，不是失效下载链接。
+The dataset and trained weights have not yet been released. The `null` values in `downloads.json` explicitly mark pending releases, rather than broken download links.
